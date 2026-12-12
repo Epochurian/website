@@ -1,50 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <style>
     :root {
-      --gold: #be9e74;
-      --blade: #f8f5ee;
-      --fuller: #917855;
+      --gold: #dfc090;
+      --gold-hi: #f5e2be;
+      --gold-sh: #a68557;
+      --blade: #fcfaf5;
+      --blade-sh: #dfd3c0;
+      --groove: #4a3a28;
+      --groove-hi: #806747;
+      --twist-op: 0.42;
+      --fuller-op: 0.72;
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --gold: #201a14;
-        --blade: #302820;
-        --fuller: #af9b87;
+        --gold: #1c1610;
+        --gold-hi: #423426;
+        --gold-sh: #0c0907;
+        --blade: #292119;
+        --blade-sh: #140f0b;
+        --groove: #8f7553;
+        --groove-hi: #6e593e;
+        --twist-op: 0.30;
+        --fuller-op: 0.62;
       }
     }
-    .gold-element { fill: var(--gold); }
-    .blade-element { fill: var(--blade); }
-    .fuller-element { stroke: var(--fuller); }
+    /* Optical micro-size hinting: keep 16px silhouettes unbroken by hiding hairlines below 24px */
+    @media (max-width: 24px) {
+      .micro-detail { display: none; }
+    }
   </style>
+  <defs>
+    <clipPath id="clip-blade"><path d="M 0 1.2 C -2.7 5.8, -5.2 11.4, -6.7 18.2 C -7.6 23.2, -7.4 30.2, -7.1 39.0 C -6.8 47.8, -6.5 55.6, -6.2 62.8 L 6.2 62.8 C 6.5 55.6, 6.8 47.8, 7.1 39.0 C 7.4 30.2, 7.6 23.2, 6.7 18.2 C 5.2 11.4, 2.7 5.8, 0 1.2 Z"/></clipPath>
+    <clipPath id="clip-hilt"><path d="M -21.2 59.8 C -22.6 61.5, -23.2 63.4, -23.2 65.0 C -23.2 66.8, -22.5 68.4, -21.4 69.6 C -18.4 67.8, -13.6 67.2, -5.8 67.4 L -5.4 69.2 C -5.1 70.1, -4.6 71.0, -4.6 72.4 C -4.9 76.2, -4.6 81.4, -4.2 85.4 C -4.0 86.7, -3.7 87.6, -3.4 88.2 C -6.1 89.4, -7.5 91.4, -7.5 93.4 C -7.5 96.6, -4.3 98.8, 0 98.8 C 4.3 98.8, 7.5 96.6, 7.5 93.4 C 7.5 91.4, 6.1 89.4, 3.4 88.2 C 3.7 87.6, 4.0 86.7, 4.2 85.4 C 4.6 81.4, 4.9 76.2, 4.6 72.4 C 4.6 71.0, 5.1 70.1, 5.4 69.2 L 5.8 67.4 C 13.6 67.2, 18.4 67.8, 21.4 69.6 C 22.5 68.4, 23.2 66.8, 23.2 65.0 C 23.2 63.4, 22.6 61.5, 21.2 59.8 C 18.2 61.8, 13.6 62.6, 6.2 62.4 L -6.2 62.4 C -13.6 62.6, -18.2 61.8, -21.2 59.8 Z"/></clipPath>
+    <clipPath id="clip-fork"><path d="M 0 1.0 C -1.7 6.8, -3.1 14.5, -3.6 24.5 C -3.8 27.4, -4.6 29.4, -7.2 30.1 C -10.2 30.9, -13.8 29.6, -15.4 26.8 C -17.0 23.8, -16.4 19.2, -15.3 15.2 C -14.3 11.4, -15.4 7.8, -19.5 5.0 C -21.8 3.5, -24.2 2.6, -26.4 2.2 C -23.5 5.6, -21.0 9.6, -20.8 13.8 C -20.6 18.0, -23.2 22.8, -22.8 27.6 C -22.3 32.4, -18.6 35.8, -11.4 37.3 C -6.6 38.3, -4.5 39.8, -4.1 42.2 C -5.6 42.8, -5.7 44.6, -4.1 45.4 L -4.1 47.4 C -5.4 48.1, -5.4 49.8, -3.9 50.6 L -3.45 51.6 L -3.45 66.8 C -5.25 67.5, -5.35 69.2, -4.15 70.2 C -4.35 70.8, -3.85 71.5, -3.45 71.8 L -3.45 79.4 C -5.6 80.1, -7.6 81.2, -7.8 82.6 C -7.9 83.6, -7.0 84.4, -5.8 84.8 C -7.6 87.2, -9.8 90.6, -9.6 92.8 C -9.4 94.9, -6.8 96.4, -3.8 97.4 C -2.3 98.5, -1.1 99.1, 0 99.2 C 1.1 99.1, 2.3 98.5, 3.8 97.4 C 6.8 96.4, 9.4 94.9, 9.6 92.8 C 9.8 90.6, 7.6 87.2, 5.8 84.8 C 7.0 84.4, 7.9 83.6, 7.8 82.6 C 7.6 81.2, 5.6 80.1, 3.45 79.4 L 3.45 71.8 C 3.85 71.5, 4.35 70.8, 4.15 70.2 C 5.35 69.2, 5.25 67.5, 3.45 66.8 L 3.45 51.6 L 3.9 50.6 C 5.4 49.8, 5.4 48.1, 4.1 47.4 L 4.1 45.4 C 5.7 44.6, 5.6 42.8, 4.1 42.2 C 4.5 39.8, 6.6 38.3, 11.4 37.3 C 18.6 35.8, 22.3 32.4, 22.8 27.6 C 23.2 22.8, 20.6 18.0, 20.8 13.8 C 21.0 9.6, 23.5 5.6, 26.4 2.2 C 24.2 2.6, 21.8 3.5, 19.5 5.0 C 15.4 7.8, 14.3 11.4, 15.3 15.2 C 16.4 19.2, 17.0 23.8, 15.4 26.8 C 13.8 29.6, 10.2 30.9, 7.2 30.1 C 4.6 29.4, 3.8 27.4, 3.6 24.5 C 3.1 14.5, 1.7 6.8, 0 1.0 Z"/></clipPath>
+  </defs>
 
-  <!-- TRIDENT (FORK) - Left (Full-bleed 0 to 100 vertical, 2 to 48 horizontal) -->
-  <g class="gold-element">
-    <!-- Center Tine Spear -->
-    <polygon points="25,0 33,15 30,44 20,44 17,15" />
-    <!-- Outer Tines -->
-    <polygon points="3,14 11,14 11,32 3,32" />
-    <polygon points="7,0 12,15 2,15" />
-    <polygon points="39,14 47,14 47,32 39,32" />
-    <polygon points="43,0 48,15 38,15" />
-    <!-- Base Basket -->
-    <polygon points="3,30 11,30 18,44 32,44 39,30 47,30 43,46 33,49 17,49 7,46" />
-    <!-- Sturdy Shaft -->
-    <rect x="20.5" y="42" width="9" height="51" rx="3" />
-    <!-- Butt Pommel -->
-    <circle cx="25" cy="93.5" r="6.5" />
+  <!-- ANCIENT DAGGER / KNIFE (Left) -->
+  <g transform="translate(26.0, 0)">
+    <path d="M 0 1.2 C -2.7 5.8, -5.2 11.4, -6.7 18.2 C -7.6 23.2, -7.4 30.2, -7.1 39.0 C -6.8 47.8, -6.5 55.6, -6.2 62.8 L 6.2 62.8 C 6.5 55.6, 6.8 47.8, 7.1 39.0 C 7.4 30.2, 7.6 23.2, 6.7 18.2 C 5.2 11.4, 2.7 5.8, 0 1.2 Z" fill="var(--blade)"/>
+    <path d="M 0 1.2 L 0 62.8 L 6.2 62.8 C 6.5 55.6, 6.8 47.8, 7.1 39.0 C 7.4 30.2, 7.6 23.2, 6.7 18.2 C 5.2 11.4, 2.7 5.8, 0 1.2 Z" fill="var(--blade-sh)" opacity="0.52"/>
+      <path class="micro-detail" d="M 0 6.0 C -1.9 9.8, -3.7 14.4, -4.8 20.0 C -5.4 24.4, -5.3 30.5, -5.1 39.0 C -4.9 46.8, -4.6 54.0, -4.4 60.4 L 4.4 60.4 C 4.6 54.0, 4.9 46.8, 5.1 39.0 C 5.3 30.5, 5.4 24.4, 4.8 20.0 C 3.7 14.4, 1.9 9.8, 0 6.0 Z" fill="none" stroke="var(--groove-hi)" stroke-width="0.6" opacity="0.38" clip-path="url(#clip-blade)"/>
+    <line x1="0" y1="14.0" x2="0" y2="60.5" stroke="var(--groove)" stroke-width="1.4" stroke-linecap="round" opacity="var(--fuller-op)"/>
+    <path d="M -21.2 59.8 C -22.6 61.5, -23.2 63.4, -23.2 65.0 C -23.2 66.8, -22.5 68.4, -21.4 69.6 C -18.4 67.8, -13.6 67.2, -5.8 67.4 L -5.4 69.2 C -5.1 70.1, -4.6 71.0, -4.6 72.4 C -4.9 76.2, -4.6 81.4, -4.2 85.4 C -4.0 86.7, -3.7 87.6, -3.4 88.2 C -6.1 89.4, -7.5 91.4, -7.5 93.4 C -7.5 96.6, -4.3 98.8, 0 98.8 C 4.3 98.8, 7.5 96.6, 7.5 93.4 C 7.5 91.4, 6.1 89.4, 3.4 88.2 C 3.7 87.6, 4.0 86.7, 4.2 85.4 C 4.6 81.4, 4.9 76.2, 4.6 72.4 C 4.6 71.0, 5.1 70.1, 5.4 69.2 L 5.8 67.4 C 13.6 67.2, 18.4 67.8, 21.4 69.6 C 22.5 68.4, 23.2 66.8, 23.2 65.0 C 23.2 63.4, 22.6 61.5, 21.2 59.8 C 18.2 61.8, 13.6 62.6, 6.2 62.4 L -6.2 62.4 C -13.6 62.6, -18.2 61.8, -21.2 59.8 Z" fill="var(--gold)"/>
+    <rect x="0" y="59" width="25" height="42" fill="var(--gold-sh)" opacity="0.26" clip-path="url(#clip-hilt)"/>
+      <g class="micro-detail" clip-path="url(#clip-hilt)">
+        <path d="M -20.5 64.8 Q 0 65.4 20.5 64.8" fill="none" stroke="var(--groove)" stroke-width="0.7" opacity="0.45"/>
+        <rect x="-2.4" y="63.6" width="4.8" height="2.6" rx="0.35" fill="none" stroke="var(--groove)" stroke-width="0.7" opacity="0.58"/>
+        <line x1="-6.0" y1="68.5" x2="6.0" y2="68.5" stroke="var(--groove)" stroke-width="0.75" opacity="0.48"/>
+        <path d="M -5.4 72.2 Q 0 73.2 5.4 73.9 M -5.4 76.0 Q 0 77.0 5.4 77.7 M -5.2 79.8 Q 0 80.8 5.2 81.5 M -5.0 83.6 Q 0 84.5 5.0 85.1" fill="none" stroke="var(--groove)" stroke-width="0.9" stroke-linecap="round" opacity="var(--twist-op)"/>
+        <path d="M -4.4 88.2 Q 0 89.2 4.4 88.2" fill="none" stroke="var(--groove)" stroke-width="0.8" opacity="0.52"/>
+        <path d="M -4.8 91.2 C -5.2 93.4, -4.1 95.8, -1.7 96.8" fill="none" stroke="var(--gold-hi)" stroke-width="0.95" stroke-linecap="round" opacity="0.5"/>
+      </g>
   </g>
 
-  <!-- MEDIEVAL SWORD (KNIFE) - Right (Full-bleed 0 to 100 vertical, 52 to 98 horizontal) -->
-  <g>
-    <!-- Double-edged Blade -->
-    <polygon class="blade-element" points="75,0 84,16 82,72 68,72 66,16" />
-    <!-- Fuller Line -->
-    <line class="fuller-element" x1="75" y1="14" x2="75" y2="66" stroke-width="2.5" stroke-linecap="round" />
-    <!-- Crossguard Quillons -->
-    <polygon class="gold-element" points="52,75.5 52,71.5 75,70 98,71.5 98,75.5 75,73.5" />
-    <!-- Grip -->
-    <rect class="gold-element" x="71" y="73" width="8" height="15" rx="2" />
-    <!-- Wheel Pommel -->
-    <circle class="gold-element" cx="75" cy="92.5" r="7.5" />
+  <!-- CLASSICAL TRIDENT / FORK (Right) -->
+  <g transform="translate(71.5, 0)">
+    <path d="M 0 1.0 C -1.7 6.8, -3.1 14.5, -3.6 24.5 C -3.8 27.4, -4.6 29.4, -7.2 30.1 C -10.2 30.9, -13.8 29.6, -15.4 26.8 C -17.0 23.8, -16.4 19.2, -15.3 15.2 C -14.3 11.4, -15.4 7.8, -19.5 5.0 C -21.8 3.5, -24.2 2.6, -26.4 2.2 C -23.5 5.6, -21.0 9.6, -20.8 13.8 C -20.6 18.0, -23.2 22.8, -22.8 27.6 C -22.3 32.4, -18.6 35.8, -11.4 37.3 C -6.6 38.3, -4.5 39.8, -4.1 42.2 C -5.6 42.8, -5.7 44.6, -4.1 45.4 L -4.1 47.4 C -5.4 48.1, -5.4 49.8, -3.9 50.6 L -3.45 51.6 L -3.45 66.8 C -5.25 67.5, -5.35 69.2, -4.15 70.2 C -4.35 70.8, -3.85 71.5, -3.45 71.8 L -3.45 79.4 C -5.6 80.1, -7.6 81.2, -7.8 82.6 C -7.9 83.6, -7.0 84.4, -5.8 84.8 C -7.6 87.2, -9.8 90.6, -9.6 92.8 C -9.4 94.9, -6.8 96.4, -3.8 97.4 C -2.3 98.5, -1.1 99.1, 0 99.2 C 1.1 99.1, 2.3 98.5, 3.8 97.4 C 6.8 96.4, 9.4 94.9, 9.6 92.8 C 9.8 90.6, 7.6 87.2, 5.8 84.8 C 7.0 84.4, 7.9 83.6, 7.8 82.6 C 7.6 81.2, 5.6 80.1, 3.45 79.4 L 3.45 71.8 C 3.85 71.5, 4.35 70.8, 4.15 70.2 C 5.35 69.2, 5.25 67.5, 3.45 66.8 L 3.45 51.6 L 3.9 50.6 C 5.4 49.8, 5.4 48.1, 4.1 47.4 L 4.1 45.4 C 5.7 44.6, 5.6 42.8, 4.1 42.2 C 4.5 39.8, 6.6 38.3, 11.4 37.3 C 18.6 35.8, 22.3 32.4, 22.8 27.6 C 23.2 22.8, 20.6 18.0, 20.8 13.8 C 21.0 9.6, 23.5 5.6, 26.4 2.2 C 24.2 2.6, 21.8 3.5, 19.5 5.0 C 15.4 7.8, 14.3 11.4, 15.3 15.2 C 16.4 19.2, 17.0 23.8, 15.4 26.8 C 13.8 29.6, 10.2 30.9, 7.2 30.1 C 4.6 29.4, 3.8 27.4, 3.6 24.5 C 3.1 14.5, 1.7 6.8, 0 1.0 Z" fill="var(--gold)"/>
+    <rect x="0" y="0" width="30" height="100" fill="var(--gold-sh)" opacity="0.24" clip-path="url(#clip-fork)"/>
+      <g class="micro-detail" clip-path="url(#clip-fork)">
+        <line x1="0" y1="7.5" x2="0" y2="33.0" stroke="var(--gold-hi)" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+        <path d="M -21.0 6.2 C -17.5 11.5, -20.2 19.5, -19.0 26.2 C -18.0 30.8, -12.6 33.4, -5.0 35.0" fill="none" stroke="var(--gold-hi)" stroke-width="0.78" stroke-linecap="round" opacity="0.48"/>
+        <path d="M 21.0 6.2 C 17.5 11.5, 20.2 19.5, 19.0 26.2 C 18.0 30.8, 12.6 33.4, 5.0 35.0" fill="none" stroke="var(--groove)" stroke-width="0.7" stroke-linecap="round" opacity="0.32"/>
+        <path d="M -5.8 44.0 L 5.8 44.0 M -5.6 46.8 L 5.6 46.8 M -5.6 49.4 L 5.6 49.4" fill="none" stroke="var(--groove)" stroke-width="0.78" opacity="var(--twist-op)"/>
+        <path d="M -3.95 54.60 L 3.95 51.80 M -3.95 57.80 L 3.95 55.00 M -3.95 61.00 L 3.95 58.20 M -3.95 64.20 L 3.95 61.40 M -3.95 74.50 L 3.95 71.90 M -3.95 77.60 L 3.95 75.00" fill="none" stroke="var(--groove)" stroke-width="0.88" stroke-linecap="round" opacity="var(--twist-op)"/>
+        <path d="M -6.2 68.4 L 6.2 68.4 M -5.6 70.6 L 5.6 70.6" fill="none" stroke="var(--groove)" stroke-width="0.82" opacity="var(--twist-op)"/>
+        <path d="M -8.2 82.4 L 8.2 82.4 M -7.2 84.6 L 7.2 84.6" fill="none" stroke="var(--groove)" stroke-width="0.82" opacity="var(--twist-op)"/>
+        <path d="M -5.6 85.4 C -7.4 88.8, -7.2 92.6, -4.4 95.8 M -2.0 85.0 C -2.7 89.0, -2.5 93.0, -1.4 96.8 M 2.0 85.0 C 2.7 89.0, 2.5 93.0, 1.4 96.8 M 5.6 85.4 C 7.4 88.8, 7.2 92.6, 4.4 95.8" fill="none" stroke="var(--groove)" stroke-width="0.85" stroke-linecap="round" opacity="0.52"/>
+      </g>
   </g>
 </svg>
